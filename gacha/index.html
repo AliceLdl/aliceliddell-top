@@ -570,8 +570,8 @@ function drawOne(forceTier){
   var tier = forceTier || rollTierBoosted();
   var pool = POOL[tier] || [];
   if(!pool.length){ tier = 'N'; pool = POOL.N; }
-  var fresh_ = pool.filter(function(m){ return !state.own[m.q]; });
-  var m = randFrom(fresh_.length ? fresh_ : pool);
+  // 同档内均匀抽取：允许重复，重复时才看得出保底与概率
+  var m = randFrom(pool);
   var isNew = !state.own[m.q];
   state.own[m.q] = 1;
   return {m:m, isNew:isNew};
