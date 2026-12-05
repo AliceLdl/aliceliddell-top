@@ -68,8 +68,9 @@ h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:700;letter-spaci
   position:relative;width:min(196px,54vw);aspect-ratio:5/7;
   border-radius:12px; cursor:pointer;
   background:
+    linear-gradient(180deg,var(--packbg,rgba(106,98,86,.14)) 0%,rgba(255,253,247,.92) 62%,#fffdf6 100%),
     repeating-linear-gradient(135deg,#fffdf6 0 8px,#f7f0e0 8px 16px);
-  border:1px solid var(--line2);
+  border:1px solid var(--packc,#cbb894);
   box-shadow:var(--shadow), inset 0 0 0 6px #fffdf8, inset 0 0 0 7px var(--line);
   transform:rotateX(6deg) rotateZ(-1.5deg);
   transition:transform .35s cubic-bezier(.2,.7,.3,1), box-shadow .35s;
@@ -85,14 +86,20 @@ h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:700;letter-spaci
   transform:rotate(8deg); animation:sheen 5.5s ease-in-out infinite;
 }
 @keyframes sheen{0%,72%{transform:translateX(-60%) rotate(8deg)}100%{transform:translateX(240%) rotate(8deg)}}
-.pack:hover{transform:rotateX(3deg) rotateZ(0deg) translateY(-4px);box-shadow:0 18px 32px -20px #2a1c10cc, inset 0 0 0 6px #fffdf8, inset 0 0 0 7px var(--line)}
+.pack:hover{transform:rotateX(3deg) rotateZ(0deg) translateY(-4px);box-shadow:0 18px 32px -20px #2a1c10cc, inset 0 0 0 6px #fffdf8, inset 0 0 0 7px var(--packc,#cbb894)}
 .pack .pack-seal{
-  font-size:10px;font-weight:700;letter-spacing:.16em;color:var(--seal);
-  border:1.5px solid var(--seal);border-radius:50%;
-  width:58px;height:58px;display:flex;align-items:center;justify-content:center;text-align:center;
-  transform:rotate(-8deg);opacity:.9;line-height:1.1;padding:4px;
+  font-size:9px;font-weight:800;letter-spacing:.14em;line-height:1;white-space:nowrap;
+  color:var(--packc,var(--seal));border:1.5px solid var(--packc,var(--seal));
+  border-radius:999px;padding:5px 10px;max-width:calc(100% - 28px);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  background:#fffdf7cc;
 }
-.pack .pack-title{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:.06em;text-align:center;line-height:1.25}
+.pack .pack-title{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:.02em;
+  text-align:center;line-height:1.3;color:var(--packc,var(--ink));
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 6px}
+.pack .pack-sub{color:var(--packc,var(--ink3))}
+.pack{--packc:#6a6256;--packbg:rgba(106,98,86,.14)}
+.pack::before{border-color:var(--packc,#c6b696);opacity:.35}
 .pack .pack-sub{font-size:11px;letter-spacing:.2em;color:var(--ink3)}
 .pack.torn{animation:tear .55s cubic-bezier(.4,0,.2,1) both;pointer-events:none}
 @keyframes tear{
@@ -121,9 +128,9 @@ h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:700;letter-spaci
 .btn.gold small{color:#5c3f12}
 .btn:disabled{opacity:.45;cursor:default}
 
-.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 6px;text-align:center}
-.stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums;line-height:1.25}
+.stat b{display:block;font-size:17px;font-variant-numeric:tabular-nums;line-height:1.25}
 .stat span{font-size:11px;color:var(--ink2)}
 .pity{margin:12px 0 0;text-align:center;font-size:11.5px;color:var(--ink2);letter-spacing:.02em}
 .pity b{color:var(--gold);font-variant-numeric:tabular-nums}
@@ -134,7 +141,7 @@ h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:700;letter-spaci
 .dock{
   position:fixed;left:0;right:0;bottom:0;z-index:40;height:var(--dock-h);
   background:linear-gradient(180deg,#f7f0e2ee,#f2e9d7f2);border-top:1px solid var(--line);
-  backdrop-filter:blur(8px); display:grid;grid-template-columns:repeat(4,1fr);
+  backdrop-filter:blur(8px); display:grid;grid-template-columns:repeat(5,1fr);
   padding-bottom:env(safe-area-inset-bottom);
 }
 .dock button{
@@ -219,7 +226,9 @@ h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:700;letter-spaci
   flex:none;height:52px;display:flex;align-items:center;justify-content:space-between;
   padding:0 16px;border-bottom:1px solid var(--line);
 }
-.ov-title{font-family:var(--serif);font-size:15px;font-weight:700}
+.ov-title{font-family:var(--serif);font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rv-tag{font-size:11px;font-weight:800;letter-spacing:.04em;color:#fff8ef;background:var(--pc,#6a6256);
+  border-radius:4px;padding:2px 7px;white-space:nowrap}
 .ov-body{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px}
 .ov-foot{flex:none;padding:12px 16px calc(14px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}
 .ov-foot .btn{min-width:150px}
@@ -264,6 +273,11 @@ h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:700;letter-spaci
   padding:1px 4px;border-radius:3px;
 }
 .cell{position:relative}
+.pktag{display:inline-flex;align-items:center;gap:5px;max-width:100%;
+  font-size:10px;font-weight:800;letter-spacing:.03em;color:var(--pc,#6a6256);
+  border:1px solid var(--pc,#cbb894);border-radius:4px;padding:1px 6px;margin-bottom:5px;
+  background:#fffdf7cc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc{display:flex;flex-direction:column;align-items:stretch}
 .rays{
   position:absolute;left:50%;top:34%;width:230%;aspect-ratio:1;transform:translate(-50%,-50%);
   pointer-events:none;z-index:0;border-radius:50%;
@@ -274,6 +288,33 @@ h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:700;letter-spaci
 }
 @keyframes raysin{0%{opacity:0}22%{opacity:.62}100%{opacity:.3}}
 .rays.SR{--glow:#8f68d6}.rays.SSR{--glow:#cf9224}.rays.UR{--glow:#c0392b}
+
+/* ---------- queue line ---------- */
+.queue-line{margin:10px 0 0;text-align:center;font-size:11.5px;color:var(--ink2);line-height:1.6}
+.queue-line b{color:var(--gold);font-variant-numeric:tabular-nums}
+.queue-line[hidden]{display:none}
+
+/* ---------- shop ---------- */
+.shop{display:flex;flex-direction:column;gap:16px;margin-top:12px}
+.shop-group-title{font-family:var(--serif);font-size:14px;font-weight:700;display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.shop-group-title span{font-family:var(--sans);font-size:10.5px;font-weight:500;color:var(--ink3)}
+.shop-group-title:after{content:"";flex:1;height:1px;background:var(--line);transform:translateY(-3px)}
+.shop-grid{display:grid;gap:10px}
+@media(min-width:520px){.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pack-card{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--pc,#cbb894);
+  border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;
+}
+.pack-card .pc-name{color:var(--pc,var(--ink))}
+.pack-card.affordable{border-color:var(--gold2);box-shadow:0 6px 18px -16px #96672c}
+.pc-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pc-name{font-family:var(--serif);font-size:15px;font-weight:700}
+.pc-own{font-size:10.5px;font-weight:700;color:var(--seal);border:1px solid var(--seal);border-radius:3px;padding:0 4px}
+.pc-desc{font-size:11.5px;color:var(--ink2);line-height:1.5}
+.pc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.pc-price{font-size:12px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+.pc-foot .btn{height:34px;min-width:82px;font-size:12px;flex:none;padding:0 12px}
+.pc-foot .btn:disabled{opacity:.4}
 
 /* ---------- binder ---------- */
 .binder-head{padding:18px 0 8px;text-align:center}
@@ -386,9 +427,9 @@ h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:700;letter-spaci
 
       <div class="stage">
         <div class="pack" id="pack" role="button" tabindex="0" aria-label="开封抽卡">
-          <div class="pack-seal">聚集地</div>
-          <div class="pack-title">GGGist<br>档案包</div>
-          <div class="pack-sub">点击开封</div>
+          <div class="pack-seal" id="packSeal">GGGIST</div>
+          <div class="pack-title" id="packTitle"></div>
+          <div class="pack-sub" id="packSub">点击开封</div>
         </div>
       </div>
 
@@ -397,9 +438,12 @@ h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:700;letter-spaci
         <button class="btn gold" id="btnDraw10">十连<small>10 份档案</small></button>
       </div>
 
+      <p class="queue-line" id="queueLine" hidden></p>
+
       <div class="strip">
         <div class="stat"><span>档案等级</span><b id="stLevel">LV1</b></div>
         <div class="stat"><span>已归档</span><b id="stOwn">0</b></div>
+        <div class="stat"><span>积分</span><b id="stPoints">0</b></div>
         <div class="stat"><span>抽卡次数</span><b id="stDraws">0</b></div>
       </div>
       <div class="chargebar"><i id="chargeFill"></i></div>
@@ -416,6 +460,20 @@ h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:700;letter-spaci
       <div class="tabs" id="tabs"></div>
       <div class="grid" id="grid"></div>
       <div class="empty" id="gridEmpty" hidden>这一档还没有归档的 GGGist。</div>
+    </section>
+
+    <!-- ============ 商城 ============ -->
+    <section id="view-shop" hidden>
+      <div class="binder-head">
+        <h2>卡包商城</h2>
+        <p>当前积分 <b id="shopPoints">0</b> · 买下的卡包会插到随机抽卡之前，按顺序开完</p>
+        <div class="prog"><i id="shopProg"></i></div>
+      </div>
+      <p class="queue-line" id="shopQueue" hidden></p>
+      <div class="shop" id="shopList"></div>
+      <p class="hintline" style="text-align:center;font-size:11.5px;color:var(--ink2);margin:14px 0 0">
+        抽卡得到的积分：N 1 · R 3 · SR 10 · SSR 40 · UR 150，抽到新档案额外 +5
+      </p>
     </section>
 
     <!-- ============ 存档 ============ -->
@@ -456,6 +514,10 @@ h1{margin:0;font-family:var(--serif);font-size:34px;font-weight:700;letter-spaci
     <button data-view="binder">
       <svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M9 4v16"/><path d="M13 9h3M13 13h3"/></svg>
       图鉴
+    </button>
+    <button data-view="shop">
+      <svg viewBox="0 0 24 24"><path d="M4 8h16l-1 12H5z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+      商城
     </button>
     <button data-view="odds">
       <svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
@@ -503,12 +565,12 @@ var BYKEY = {}; MEMBERS.forEach(function(m){ BYKEY[m.q] = m; });
 var TIERS = META.tiers;                     // [{k,label,short,min,max,count,weight,color,rank}]
 var TIDX = {}; TIERS.forEach(function(t,i){ TIDX[t.k] = i; });
 var SAVE_KEY = 'gggist_gacha_592891596_v1';
-var PITY_UR = 100, TEN_GUARANTEE = 10;
+var PITY_UR = 150, TEN_GUARANTEE = 10;
 
 /* ---------------- save ---------------- */
 var state = fresh();
 function fresh(){
-  return {own:{}, draws:0, urMiss:0, srMiss:0, fav:{}, recent:[]};
+  return {own:{}, draws:0, urMiss:0, srMiss:0, fav:{}, recent:[], points:0, queue:[], next:null};
 }
 function load(){
   try{
@@ -520,13 +582,23 @@ function load(){
     state.srMiss = Math.max(0, s.srMiss|0);
     state.fav = s.fav && typeof s.fav === 'object' ? s.fav : {};
     state.recent = Array.isArray(s.recent) ? s.recent.slice(0,50) : [];
+    state.points = Math.max(0, s.points|0);
+    state.queue = Array.isArray(s.queue) ? s.queue.filter(function(id){ return PACK[id] && id !== 'base'; }).slice(0,200) : [];
+    state.next = (typeof s.next === 'string' && PACK[s.next]) ? s.next : null;
   }catch(e){}
 }
 function save(){
   try{ localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }catch(e){}
 }
 function ownCount(){ return Object.keys(state.own).length; }
-function levelOf(){ return Math.floor(state.draws/10)+1; }
+var LEVEL_BASE = 10, LEVEL_GROW = 6;
+function levelNeed(lv){ return LEVEL_BASE + LEVEL_GROW * (lv - 1); }
+function levelInfo(){
+  var lv = 1, rest = state.draws, need = levelNeed(1);
+  while(rest >= need){ rest -= need; lv++; need = levelNeed(lv); }
+  return {lv: lv, into: rest, need: need};
+}
+function levelOf(){ return levelInfo().lv; }
 
 /* ---------------- utils ---------------- */
 function $(id){ return document.getElementById(id); }
@@ -579,6 +651,252 @@ function drawOne(forceTier){
 function tierIdx(k){ return TIDX[k]; }
 function isUp(k){ return tierIdx(k) <= 2; }        // SR 及以上（UR/SSR/SR 排在最前）
 
+/* ---------------- 卡包目录 ---------------- */
+/* 卡片展示名 = 群名片 || 昵称 */
+function dispName(m){ return String(m.card || m.n || ''); }
+
+/* 素数表（一次性筛到 65536，用于质数卡） */
+var PRIMES = (function(){
+  var n = 65536, sieve = new Uint8Array(n + 1), out = [], p, q;
+  for(p = 2; p <= n; p++){
+    if(sieve[p]) continue;
+    out.push(p);
+    for(q = p * p; q <= n; q += p) sieve[q] = 1;
+  }
+  return out;
+})();
+function isPrime(num){
+  if(num < 2) return false;
+  for(var i = 0; i < PRIMES.length; i++){
+    var p = PRIMES[i];
+    if(p * p > num) return true;
+    if(num % p === 0) return num === p;
+  }
+  return true;
+}
+function qdigits(m){ return String(m.q); }
+function isSquare(num){
+  var r = Math.floor(Math.sqrt(num));
+  return r * r === num || (r + 1) * (r + 1) === num;
+}
+function hasRun3(d){
+  for(var i = 0; i + 2 < d.length; i++){
+    var a = +d.charAt(i), b = +d.charAt(i + 1), c = +d.charAt(i + 2);
+    if((b - a === 1 && c - b === 1) || (b - a === -1 && c - b === -1)) return true;
+  }
+  return false;
+}
+
+/* 只做筛选、不改档位权重的判定 */
+var ONLY = {
+  title:    function(m){ return !!m.ti; },
+  lv100:    function(m){ return (m.lv || 0) >= 100; },
+  lv60:     function(m){ return (m.lv || 0) >= 60; },
+  rookie:   function(m){ return (m.lv || 0) >= 1 && (m.lv || 0) <= 19; },
+  ghost:    function(m){ return !m.lv; },
+  even:     function(m){ return Number(m.q) % 2 === 0; },
+  odd:      function(m){ return Number(m.q) % 2 === 1; },
+  m3:       function(m){ return Number(m.q) % 3 === 0; },
+  m4:       function(m){ return Number(m.q) % 4 === 0; },
+  m5:       function(m){ return Number(m.q) % 5 === 0; },
+  m7:       function(m){ return Number(m.q) % 7 === 0; },
+  m6:       function(m){ return Number(m.q) % 6 === 0; },
+  m8:       function(m){ return Number(m.q) % 8 === 0; },
+  m9:       function(m){ return Number(m.q) % 9 === 0; },
+  m10:      function(m){ return Number(m.q) % 10 === 0; },
+  m11:      function(m){ return Number(m.q) % 11 === 0; },
+  m13:      function(m){ return Number(m.q) % 13 === 0; },
+  twin:     function(m){ var z = qdigits(m).slice(-2); return z.length === 2 && z.charAt(0) === z.charAt(1); },
+  longer:   function(m){ return qdigits(m).length >= 10; },
+  shorter:  function(m){ return qdigits(m).length <= 9; },
+  has8:     function(m){ return qdigits(m).indexOf('8') >= 0; },
+  no8:      function(m){ return qdigits(m).indexOf('8') < 0; },
+  palin:    function(m){ var d = qdigits(m); return d === d.split('').reverse().join(''); },
+  run3:     function(m){ return hasRun3(qdigits(m)); },
+  alleven:  function(m){ return /^[02468]+$/.test(qdigits(m)); },
+  prime:    function(m){ return isPrime(Number(m.q)); },
+  square:   function(m){ return isSquare(Number(m.q)); },
+  tail7:    function(m){ var d = qdigits(m); return d.charAt(d.length - 1) === '7'; },
+  head1:    function(m){ return qdigits(m).charAt(0) === '1'; },
+  head2:    function(m){ return qdigits(m).charAt(0) === '2'; },
+  head3:    function(m){ return '3456789'.indexOf(qdigits(m).charAt(0)) >= 0; },
+  han:      function(m){ return /[\u3400-\u9fff]/.test(dispName(m)); },
+  latin:    function(m){ var t = dispName(m); return !!t && /^[\x20-\x7e]+$/.test(t) && /[A-Za-z]/.test(t); },
+  digitsN:  function(m){ return /\d/.test(dispName(m)); },
+  symbol:   function(m){ return /[^\w\u3400-\u9fff\s]/.test(dispName(m)); },
+  longname: function(m){ return Array.from(dispName(m)).length >= 8; },
+  shortname:function(m){ var t = dispName(m).trim(); return t.length > 0 && Array.from(t).length <= 2; },
+  cat:      function(m){ return dispName(m).indexOf('猫') >= 0; },
+  alphaA:   function(m){ return /^[A-Ma-m]/.test(dispName(m).trim()); },
+  alphaN:   function(m){ return /^[N-Zn-z]/.test(dispName(m).trim()); },
+  blank:    function(m){ return dispName(m).replace(/\s/g, '') === ''; }
+};
+
+/* group: basic = 免费基线 / filter = 只筛人 / premium = 影响稀有度（只在商城卖）
+   w = 免费随机时这张卡被翻出的权重 */
+var PACKS = [
+  {id:'base', name:'标准卡', group:'basic', c:'#6a6256', desc:'全池随机，按固定概率出档', price:0, n:1, w:24},
+
+{id:'sr',     name:'超稀有邀请卡', group:'premium', c:'#7a5a78', desc:'保证 SR 及以上',       price:80,  n:1, w:0.5,  min:'SR', ord:40},
+{id:'ssr',    name:'极稀有档案卡', group:'premium', c:'#96672c', desc:'保证 SSR 及以上',      price:300, n:1, w:0.12, min:'SSR', ord:50},
+{id:'ur',     name:'至臻名录卡',   group:'premium', c:'#8c2f26', desc:'保证 UR：群主或管理员', price:1200, n:1, w:0.03, min:'UR', ord:60},
+{id:'title',  name:'头衔收藏卡',   group:'premium', c:'#8c5a2f', desc:'只出有专属头衔的成员',  price:100, n:1, w:0.3,  only:'title', ord:70},
+{id:'azur',   name:'锦鲤加持包',   group:'multi', c:'#3f6b6b', desc:'十张，每张 SR 以上权重 ×2，末张保底 SR', price:430, n:10, w:0, guar:'SR', boost:{SR:2, SSR:2.5, UR:3}, ord:10},
+{id:'gold', name:'十连全保包', group:'multi', c:'#96672c', desc:'十张，每一张都保底 SR 以上', price:720, n:10, w:0, minEach:'SR', ord:48},
+
+  {id:'even',     name:'偶数卡',     group:'filter', c:'#4a6b8a', desc:'QQ 号为偶数（575 人）',        price:0, n:1, w:3, only:'even'},
+  {id:'odd',      name:'奇数卡',     group:'filter', c:'#8c5a2f', desc:'QQ 号为奇数（552 人）',        price:0, n:1, w:3, only:'odd'},
+    {id:'twin',     name:'双尾卡',     group:'filter', c:'#7a8b5a', desc:'QQ 号末两位相同（97 人）',     price:0, n:1, w:3, only:'twin'},
+  {id:'longer',   name:'长号卡',     group:'filter', c:'#4f6f99', desc:'QQ 号 10 位及以上（916 人）',  price:0, n:1, w:3, only:'longer'},
+  {id:'shorter',  name:'短号卡',     group:'filter', c:'#7a6f8f', desc:'QQ 号 9 位及以下（211 人）',   price:0, n:1, w:3, only:'shorter'},
+  {id:'run3',     name:'顺子卡',     group:'filter', c:'#8a6b3f', desc:'QQ 号含三连顺子（105 人）',    price:0, n:1, w:3, only:'run3'},
+  {id:'prime',    name:'质数卡',     group:'filter', c:'#4f7a6a', desc:'QQ 号是质数（44 人）',          price:0, n:1, w:3, only:'prime'},
+  {id:'head1',    name:'小首位卡',   group:'filter', c:'#6a7a8a', desc:'QQ 号首位是 1（266 人）',      price:0, n:1, w:3, only:'head1'},
+  {id:'head2',    name:'中首位卡',   group:'filter', c:'#7a6a8a', desc:'QQ 号首位是 2（303 人）',      price:0, n:1, w:3, only:'head2'},
+  {id:'head3',    name:'大首位卡',   group:'filter', c:'#6a8a7a', desc:'QQ 号首位是 3 及以上（558 人）',    price:0, n:1, w:3, only:'head3'},
+  {id:'han',      name:'汉字名卡',   group:'filter', c:'#8a4a3a', desc:'名字里含汉字（687 人）',        price:0, n:1, w:3, only:'han'},
+  {id:'latin',    name:'英文名卡',   group:'filter', c:'#4a5f8a', desc:'名字全是英文与符号（304 人）',  price:0, n:1, w:3, only:'latin'},
+  {id:'digitsN',  name:'数字名卡',   group:'filter', c:'#6b6b4a', desc:'名字里含数字（127 人）',        price:0, n:1, w:3, only:'digitsN'},
+  {id:'symbol',   name:'符号名卡',   group:'filter', c:'#7a4a6a', desc:'名字里含符号或表情（237 人）',  price:0, n:1, w:3, only:'symbol'},
+  {id:'longname', name:'长名卡',     group:'filter', c:'#5a6b7a', desc:'名字 8 个字符及以上（314 人）', price:0, n:1, w:3, only:'longname'},
+  {id:'shortname',name:'短名卡',     group:'filter', c:'#7a5a4a', desc:'名字 1–2 个字符（241 人）',    price:0, n:1, w:3, only:'shortname'},
+  {id:'alphaA',   name:'小首字母卡',  group:'filter', c:'#5a7a5a', desc:'名字以 A–M 开头（199 人）',    price:0, n:1, w:3, only:'alphaA'},
+  {id:'alphaN',   name:'大首字母卡',  group:'filter', c:'#6a5a7a', desc:'名字以 N–Z 开头（153 人）',    price:0, n:1, w:3, only:'alphaN'},
+
+  {id:'m3',   name:'3倍卡',  group:'filter', c:'#4a6b8a', desc:'QQ 号是 3 的倍数（386 人）',  price:0, n:1, w:3, only:'m3'},
+  {id:'m4',   name:'4倍卡',  group:'filter', c:'#5a7a5a', desc:'QQ 号是 4 的倍数（282 人）',  price:0, n:1, w:3, only:'m4'},
+  {id:'m5',   name:'5倍卡',  group:'filter', c:'#5f7f95', desc:'QQ 号是 5 的倍数（236 人）',  price:0, n:1, w:3, only:'m5'},
+  {id:'m6',   name:'6倍卡',  group:'filter', c:'#4f7a6a', desc:'QQ 号是 6 的倍数（198 人）',  price:0, n:1, w:3, only:'m6'},
+  {id:'m7',   name:'7倍卡',  group:'filter', c:'#8a6b3f', desc:'QQ 号是 7 的倍数（169 人）',  price:0, n:1, w:3, only:'m7'},
+  {id:'m8',   name:'8倍卡',  group:'filter', c:'#7a8b5a', desc:'QQ 号是 8 的倍数（145 人）',  price:0, n:1, w:3, only:'m8'},
+  {id:'m9',   name:'9倍卡',  group:'filter', c:'#7a6f8f', desc:'QQ 号是 9 的倍数（132 人）',  price:0, n:1, w:3, only:'m9'},
+  {id:'m10',  name:'10倍卡', group:'filter', c:'#6a7a8a', desc:'QQ 号是 10 的倍数，即末位为 0（127 人）', price:0, n:1, w:3, only:'m10'},
+    
+{id:'n5',     name:'杂鱼包', group:'multi',   c:'#6a6256', desc:'十张，全部是 N 档，凑数用', price:45, n:10, w:0, last:1, spec:[{tier:'N', repeat:10}], ord:99},
+{id:'start3', name:'启程三件包', group:'multi', c:'#4a6b8a', desc:'三张：两张随机 + 一张保底 SR 以上',                        price:80,  n:3, w:0, spec:[{id:'base', repeat:2}, {id:'sr'}], ord:40},
+{id:'elite5', name:'精锐双保包', group:'multi', c:'#7a5a78', desc:'五张：三张随机 + 两张 SR 以上',                            price:160,  n:5, w:0, spec:[{id:'base', repeat:3}, {id:'sr', repeat:2}], ord:45},
+{id:'ssr5',   name:'跃升保底包', group:'multi', c:'#96672c', desc:'五张：四张随机 + 一张保底 SSR 以上',                        price:290,  n:5, w:0, spec:[{id:'base', repeat:4}, {id:'ssr'}], ord:50},
+{id:'tier5',  name:'五阶全景包', group:'multi', c:'#3f6b6b', desc:'五张：UR / SSR / SR / R / N 各一张，五档集齐',              price:1450,  n:5, w:0, spec:[{tier:'UR'}, {tier:'SSR'}, {tier:'SR'}, {tier:'R'}, {tier:'N'}], ord:80},
+{id:'luck',    name:'幸运加成卡', group:'premium', c:'#5b8a72', desc:'抽到的这一张：SR / SSR / UR 权重 ×2，不保证出',        price:40,  n:1, w:0.40, boost:{SR:2, SSR:2, UR:2}, ord:10},
+{id:'urboost', name:'赤金加权卡', group:'premium', c:'#8c2f26', desc:'UR 权重 ×8、SSR ×4、SR ×2，仍然不保证',                price:120, n:1, w:0.10, boost:{UR:8, SSR:4, SR:2}, ord:20},
+{id:'ncard',   name:'杂鱼卡', group:'premium', c:'#6a6256', desc:'保证 N：LV0–19 的常见成员', price:5, n:1, w:0.6, last:1, spec:[{tier:'N'}], ord:99},
+{id:'fresh',   name:'未归档卡',   group:'premium', c:'#4f6f99', desc:'还没收集的人权重 ×6，抽新卡更容易',                    price:50,  n:1, w:0.30, preferNew:6, ord:30},
+
+{id:'urboost3',name:'赤印加权包', group:'multi',   c:'#8c2f26', desc:'三张，UR ×8 / SSR ×4 加权，不保证',                    price:330, n:3, w:0, boost:{UR:8, SSR:4, SR:2}, ord:20},
+{id:'fresh5',  name:'补漏寻新包', group:'multi',   c:'#4f6f99', desc:'五张，未收集成员权重 ×6，补图鉴用',                     price:225, n:5, w:0, preferNew:6, ord:30},
+
+{id:'ur5',    name:'登顶保底包', group:'multi', c:'#8c2f26', desc:'五张：四张随机 + 一张保底 UR（群主 / 管理员）',              price:1150, n:5, w:0, spec:[{id:'base', repeat:4}, {id:'ur'}], ord:60}
+];
+var PACK = {};
+PACKS.forEach(function(p){ PACK[p.id] = p; });
+var PTS = {N:1, R:3, SR:10, SSR:40, UR:150};
+var CAND = {};
+
+function packPool(id){
+  if(!CAND[id]){
+    var p = PACK[id] || PACK.base, f = p.only ? ONLY[p.only] : null;
+    CAND[id] = f ? MEMBERS.filter(f) : MEMBERS;
+  }
+  return CAND[id];
+}
+function packCount(id){ return packPool(id).length; }
+function rollTierFor(list, minKey, boost){
+  var byT = {}, i, k;
+  for(i = 0; i < list.length; i++){ k = list[i].t; (byT[k] || (byT[k] = [])).push(list[i]); }
+  var lim = minKey ? TIDX[minKey] : 99, ws = [];
+  for(i = 0; i < TIERS.length; i++){
+    var t = TIERS[i];
+    if(!byT[t.k] || TIDX[t.k] > lim) continue;
+    ws.push({k:t.k, w: t.weight * ((boost && boost[t.k]) || 1)});
+  }
+  if(!ws.length){
+    for(i = 0; i < TIERS.length; i++){ if(byT[TIERS[i].k]) ws.push({k:TIERS[i].k, w:TIERS[i].weight}); }
+  }
+  var total = 0;
+  ws.forEach(function(e){ total += e.w; });
+  var v = Math.random() * total;
+  for(i = 0; i < ws.length; i++){ v -= ws[i].w; if(v < 0) return ws[i].k; }
+  return ws[ws.length - 1].k;
+}
+function pickMember(sub, preferNew){
+  if(!preferNew) return randFrom(sub);
+  var sum = 0, i, w = [];
+  for(i = 0; i < sub.length; i++){
+    var weight = state.own[sub[i].q] ? 1 : preferNew;
+    w.push(weight); sum += weight;
+  }
+  var v = Math.random() * sum;
+  for(i = 0; i < w.length; i++){ v -= w[i]; if(v < 0) return sub[i]; }
+  return sub[sub.length - 1];
+}
+function drawFromPack(id, forceMin){
+  var p = PACK[id] || PACK.base, list = packPool(id);
+  if(!list.length) list = MEMBERS;
+  var tier = rollTierFor(list, forceMin || p.min || null, p.boost);
+  var sub = list.filter(function(m){ return m.t === tier; });
+  if(!sub.length) sub = list;
+  var m = pickMember(sub, p.preferNew);
+  var isNew = !state.own[m.q];
+  state.own[m.q] = 1;
+  return {m:m, isNew:isNew, pack:id};
+}
+function shuffleArr(arr){
+  for(var k = arr.length - 1; k > 0; k--){
+    var r = Math.floor(Math.random() * (k + 1)), t = arr[k];
+    arr[k] = arr[r]; arr[r] = t;
+  }
+  return arr;
+}
+function drawTier(tier, packId){
+  var pool = (POOL[tier] || []).length ? POOL[tier] : MEMBERS.filter(function(m){ return m.t === tier; });
+  if(!pool.length) pool = MEMBERS;
+  var m = randFrom(pool);
+  var isNew = !state.own[m.q];
+  state.own[m.q] = 1;
+  return {m:m, isNew:isNew, pack:packId || 'base'};
+}
+function openPack(id){
+  var p = PACK[id] || PACK.base, out = [], i;
+  if(p.spec && p.spec.length){
+    p.spec.forEach(function(step){
+      if(step.tier){
+        for(var t = 0; t < (step.repeat || 1); t++) out.push(drawTier(step.tier, id));
+      }else{
+        for(var n = 0; n < (step.repeat || 1); n++) out = out.concat(openPack(step.id));
+      }
+    });
+    out.forEach(function(x){ x.pack = id; });
+    return shuffleArr(out);
+  }
+  for(i = 0; i < p.n; i++){
+    var last = (i === p.n - 1), forceMin = null;
+    if(last && p.n > 1 && p.guar){
+      var hit = out.some(function(x){ return TIDX[x.m.t] <= TIDX[p.guar]; });
+      if(!hit) forceMin = p.guar;
+    }
+    if(p.minEach) forceMin = p.minEach;
+    out.push(drawFromPack(id, forceMin));
+  }
+  return out;
+}
+function packName(id){ return (PACK[id] || PACK.base).name; }
+function rollFreeCard(){
+  var list = PACKS.filter(function(p){ return p.w > 0 && p.group !== 'multi'; });
+  var total = 0;
+  list.forEach(function(p){ total += p.w; });
+  var v = Math.random() * total;
+  for(var i = 0; i < list.length; i++){ v -= list[i].w; if(v < 0) return list[i].id; }
+  return 'base';
+}
+function sealHTML(name){ return esc(name); }
+function packColor(id){ return (PACK[id] || PACK.base).c || '#6a6256'; }
+function hexTint(hex, a){
+  var h = String(hex).replace('#', '');
+  if(h.length === 3) h = h.charAt(0)+h.charAt(0)+h.charAt(1)+h.charAt(1)+h.charAt(2)+h.charAt(2);
+  var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+}
+
 /* ---------------- card rendering ---------------- */
 function cardHTML(m, opts){
   opts = opts || {};
@@ -607,55 +925,101 @@ function cardHTML(m, opts){
 }
 
 /* ---------------- draw flow ---------------- */
-var lastCount = 1;
-function doDraw(n){
-  if(!MEMBERS.length) return;
-  lastCount = n;
-  var out = [], i, k;
-  for(i=0;i<n;i++){
-    var force = null;
-    if(n === TEN_GUARANTEE){
-      // 十连保底：第 10 抽如果没有 SR+，强制 SR+
-      var rest = TEN_GUARANTEE - i;
-      if(rest === 1 && state.srMiss >= TEN_GUARANTEE - 1) force = Math.random() < 0.25 ? 'SSR' : 'SR';
-    }
-    if(state.urMiss >= PITY_UR) force = 'UR';
-    k = drawOne(force);
-    out.push(k);
-    if(isUp(k.m.t)) state.srMiss = 0; else state.srMiss++;
-    if(k.m.t === 'UR') state.urMiss = 0; else state.urMiss++;
+var lastMode = 'one';
+
+function labelOf(ids){
+  var uniq = {};
+  (ids || []).forEach(function(x){ uniq[x] = 1; });
+  var keys = Object.keys(uniq);
+  if(!keys.length) return '随机档案';
+  if(keys.length === 1) return packName(keys[0]);
+  return '组合开包';
+}
+function finishDraw(list, label, color){
+  if(!list.length) return;
+  list.forEach(function(x){
+    if(isUp(x.m.t)) state.srMiss = 0; else state.srMiss++;
+    if(x.m.t === 'UR') state.urMiss = 0; else state.urMiss++;
     state.draws++;
-    state.recent.unshift({q:k.m.q, n:k.m.card||k.m.n, t:k.m.t, sc:k.m.sc, new:k.isNew, d:Date.now()});
+    state.points += (PTS[x.m.t] || 1) + (x.isNew ? 5 : 0);
+    state.recent.unshift({
+      q:x.m.q, n:x.m.card || x.m.n, t:x.m.t, sc:x.m.sc, new:x.isNew,
+      p:packName(x.pack), d:Date.now()
+    });
+  });
+  state.recent = state.recent.slice(0, 50);
+  state.next = state.next && (state.queue.length ? state.next : null);
+  save(); refreshStats(); renderShop();
+  showReveal(list, label, color);
+}
+function drawOne(){
+  lastMode = 'one';
+  if(state.queue.length){
+    var id = state.queue.shift();
+    finishDraw(openPack(id), packName(id), packColor(id));
+  }else{
+    var freeId = nextCard();
+    finishDraw(openPack(freeId), packName(freeId), packColor(freeId));
+    state.next = rollFreeCard();
+    updatePackSeal();
   }
-  state.recent = state.recent.slice(0,50);
-  save(); refreshStats();
-  showReveal(out, n);
+}
+function drawTen(){
+  lastMode = 'ten';
+  var res = [], ids = [];
+  while(state.queue.length && res.length < 10){
+    var id = state.queue.shift();
+    res = res.concat(openPack(id));
+    ids.push(id);
+  }
+  if(pityDue() && res.length < 10){
+    res = res.concat(openPack('ur'));
+    ids.push('ur');
+  }
+  var need = 10 - res.length;
+  for(var i = 0; i < need; i++){
+    if(i === need - 1){
+      res = res.concat(openPack('sr')); ids.push('sr');
+      continue;
+    }
+    var freeId = (i === 0 ? nextCard() : rollFreeCard());
+    res = res.concat(openPack(freeId));
+    ids.push(freeId);
+  }
+  var lab = labelOf(ids);
+  finishDraw(res, lab, ids.length && ids.every(function(x){ return x === ids[0]; }) ? packColor(ids[0]) : '#96672c');
 }
 
-function showReveal(list, n){
+function showReveal(list, label, color){
   var ov = $('reveal'), body = $('rvBody');
+  var n = list.length;
   var upCount = list.filter(function(x){ return isUp(x.m.t); }).length;
   var newCount = list.filter(function(x){ return x.isNew; }).length;
-  $('rvTitle').textContent = (n===1 ? '单抽' : '十连') + ' · ' +
-    (upCount ? (upCount + ' 张 SR 以上') : '全部常见') + (newCount ? ' · ' + newCount + ' 张新档案' : '');
+  $('rvTitle').innerHTML = (label ? '<span class="rv-tag" style="--pc:' + (color || '#6a6256') + '">' +
+      esc(label) + '</span>' : '') +
+    '<span style="font-size:13px;color:var(--ink2)">' + n + ' 张' +
+    (upCount ? ' · ' + upCount + ' 张 SR 以上' : '') +
+    (newCount ? ' · ' + newCount + ' 张新档案' : '') + '</span>';
   body.innerHTML = '';
   var wrap = document.createElement('div');
-  wrap.className = 'rv-grid ' + (n===1 ? 'one rv-single' : 'ten');
+  wrap.className = 'rv-grid ' + (n === 1 ? 'one rv-single' : 'ten');
   list.forEach(function(x, i){
     var cell = document.createElement('div');
     cell.className = 'cell' + (x.isNew ? ' isnew' : '');
     var t = x.m.t;
-    var rays = (t==='SR'||t==='SSR'||t==='UR')
+    var rays = (t === 'SR' || t === 'SSR' || t === 'UR')
       ? '<div class="rays ' + t + '"></div>' : '';
-    cell.innerHTML = rays + cardHTML(x.m);
+    cell.innerHTML = rays +
+      '<div class="pktag" style="--pc:' + packColor(x.pack) + '">' + esc(packName(x.pack)) + '</div>' +
+      cardHTML(x.m);
     cell.addEventListener('click', function(){ openDetail(x.m.q); });
     wrap.appendChild(cell);
-    setTimeout(function(){ cell.classList.add('in'); }, 60 + i*70);
+    setTimeout(function(){ cell.classList.add('in'); }, 60 + i * 70);
   });
   body.appendChild(wrap);
   if(n === 1) wrap.appendChild(singleInfo(list[0]));
   ov.classList.add('open');
-  $('rvAgain').querySelector('#rvAgainSub').textContent = n===1 ? '单抽' : '十连';
+  $('rvAgain').querySelector('#rvAgainSub').textContent = lastMode === 'one' ? '单抽' : '十连';
   if(n === 1 && isUp(list[0].m.t)) chime(list[0].m.t);
   else if(n > 1 && upCount) chime('SR');
 }
@@ -666,6 +1030,7 @@ function singleInfo(x){
   if(x.isNew) tags += '<span class="tag">NEW</span>';
   var rows = '' +
     '<dt>分数</dt><dd>' + m.sc + '</dd>' +
+    '<dt>卡包</dt><dd>' + esc(packName(x.pack)) + '</dd>' +
     (m.rl ? '<dt>群身份</dt><dd>' + esc(m.rl) + '</dd>' : '') +
     '<dt>群等级</dt><dd>LV' + (m.lv || 0) + '</dd>' +
     '<dt>群排名</dt><dd>' + m.rk + ' / ' + MEMBERS.length + '</dd>' +
@@ -702,26 +1067,112 @@ function chime(tier){
   }catch(e){}
 }
 
-/* ---------------- stats / pity ---------------- */
+/* ---------------- stats / queue ---------------- */
+function queueSummary(){
+  var cnt = {};
+  state.queue.forEach(function(id){ cnt[id] = (cnt[id] || 0) + 1; });
+  return Object.keys(cnt).map(function(id){ return packName(id) + ' ×' + cnt[id]; }).join(' · ');
+}
+function pityDue(){ return state.urMiss >= PITY_UR; }
+function nextCard(){
+  if(pityDue()) return 'ur';
+  if(!state.next || !PACK[state.next]) state.next = rollFreeCard();
+  return state.next;
+}
+function updatePackSeal(){
+  var id = state.queue.length ? state.queue[0] : nextCard();
+  var name = packName(id), pc = packColor(id);
+  $('packTitle').textContent = name;
+  $('pack').style.setProperty('--packc', pc);
+  $('pack').style.setProperty('--packbg', hexTint(pc, 0.22));
+  $('packSub').textContent = state.queue.length ? ('待开 ' + state.queue.length + ' 包') : '点击开封';
+}
 function refreshStats(){
-  $('stLevel').textContent = 'LV' + levelOf();
+  var lvInfo = levelInfo();
+  $('stLevel').textContent = 'LV' + lvInfo.lv;
   $('stOwn').textContent = ownCount();
+  $('stPoints').textContent = state.points;
   $('stDraws').textContent = state.draws;
-  var fill = (state.draws % 10) / 10 * 100;
-  $('chargeFill').style.width = (state.draws === 0 ? 0 : (state.draws%10===0 ? 100 : fill)) + '%';
+  $('chargeFill').style.width = (lvInfo.into / lvInfo.need * 100).toFixed(1) + '%';
   var left = Math.max(0, PITY_UR - state.urMiss);
-  $('pityLine').innerHTML = '距 UR 保底 <b>' + left + '</b> 抽 · 十连第 10 抽必出 SR 以上 · 已抽 ' + state.draws + ' 次';
+  $('pityLine').innerHTML = 'LV' + lvInfo.lv + ' → LV' + (lvInfo.lv + 1) + ' 还需 <b>' +
+    (lvInfo.need - lvInfo.into) + '</b> 抽 · 距 UR 保底 <b>' + left + '</b> 抽 · 已抽 ' +
+    state.draws + ' 次 · 积分 <b>' + state.points + '</b>';
   var oc = ownCount(), ac = MEMBERS.length;
   $('bOwn').textContent = oc.toLocaleString('en-US');
   $('bAll').textContent = ac.toLocaleString('en-US');
-  $('bProg').style.width = (oc/ac*100).toFixed(2) + '%';
+  $('bProg').style.width = (oc / ac * 100).toFixed(2) + '%';
   $('tagCount').textContent = ac.toLocaleString('en-US');
   $('noteCount').textContent = ac;
+  var line = $('queueLine');
+  if(state.queue.length){
+    line.hidden = false;
+    line.innerHTML = '待开 <b>' + state.queue.length + '</b> 包：' + esc(queueSummary());
+  }else{
+    line.hidden = true;
+  }
+  updatePackSeal();
   if(!$('view-save').hidden) renderSavePanel();
   if(!$('view-binder').hidden) renderTabs();
+  if(!$('view-shop').hidden) renderShop();
 }
 
-/* ---------------- binder ---------------- */
+/* ---------------- 商城 ---------------- */
+var SHOP_GROUPS = [
+  {k:'premium', title:'稀有度卡', note:'会改变出档与保底；买下后先开'},
+  {k:'multi',   title:'组合卡包', note:'只能购买，不会在随机抽卡里出现；买下后先开'}
+];
+function renderShop(){
+  var list = $('shopList');
+  if(!list) return;
+  $('shopPoints').textContent = state.points;
+  var owned = {};
+  state.queue.forEach(function(id){ owned[id] = (owned[id] || 0) + 1; });
+  list.innerHTML = SHOP_GROUPS.map(function(g){
+    var cards = PACKS.filter(function(p){ return p.group === g.k; })
+      .sort(function(a, b){
+        var la = a.last ? 1 : 0, lb = b.last ? 1 : 0;
+        if(la !== lb) return la - lb;
+        return (a.ord || 0) - (b.ord || 0);
+      })
+      .map(function(p){
+      var can = state.points >= p.price, pool = packCount(p.id);
+      return '<div class="pack-card' + (can ? ' affordable' : '') + '" style="--pc:' + (p.c || '#cbb894') + '">' +
+        '<div class="pc-top"><div class="pc-name">' + esc(p.name) + '</div>' +
+          (owned[p.id] ? '<span class="pc-own">待开 ×' + owned[p.id] + '</span>' : '') +
+        '</div>' +
+        '<div class="pc-desc">' + esc(p.desc) + ' · ' + (p.n > 1 ? p.n + ' 张' : '1 张') + '</div>' +
+        '<div class="pc-foot"><span class="pc-price">' + p.price + ' 积分</span>' +
+          '<button class="btn primary" data-buy="' + p.id + '"' + (can ? '' : ' disabled') + '>购买</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    return '<div class="shop-group"><div class="shop-group-title">' + g.title +
+      '<span>' + g.note + '</span></div><div class="shop-grid">' + cards + '</div></div>';
+  }).join('');
+  Array.prototype.forEach.call(list.querySelectorAll('[data-buy]'), function(b){
+    b.onclick = function(){ buyPack(b.getAttribute('data-buy')); };
+  });
+  var sq = $('shopQueue');
+  if(state.queue.length){
+    sq.hidden = false;
+    sq.innerHTML = '待开 <b>' + state.queue.length + '</b> 包：' + esc(queueSummary());
+  }else{
+    sq.hidden = true;
+  }
+}
+function buyPack(id){
+  var p = PACK[id];
+  if(!p || !p.price) return;
+  if(!packCount(id)){ toast('这张卡的池子是空的'); return; }
+  if(state.points < p.price){ toast('积分不够，还差 ' + (p.price - state.points)); return; }
+  state.points -= p.price;
+  state.queue.push(id);
+  save(); refreshStats(); renderShop();
+  toast('已购买「' + p.name + '」，下次开包先开它');
+}
+
+/* ---------------- binder ---------------- *//* ---------------- binder ---------------- *//* ---------------- binder ---------------- */
 var curTab = 'all';
 function renderTabs(){
   var tabs = [{k:'all', label:'全部'}, {k:'fav', label:'收藏'}]
@@ -827,10 +1278,27 @@ function openOdds(){
     '<tbody>' + rows + '</tbody></table>' +
     '<p style="font-size:11.5px;color:var(--ink2);margin:10px 0 0">十连第 10 抽保底 SR 以上；累计 ' + PITY_UR +
       ' 抽未出 UR 时必出。当前距 UR 保底 <b>' + Math.max(0, PITY_UR - state.urMiss) + '</b> 抽。</p>' +
+    '<p style="font-size:11.5px;color:var(--ink2);margin:6px 0 0">以上为随机抽取时每个人的出档概率。' +
+      '下面是免费抽卡时先翻到哪张卡的概率（买卡包不影响这张表，卡包按顺序先开完再回来）。</p>' +
+    '<table class="table" style="margin-top:8px"><thead><tr><th>卡</th><th>类型</th><th>池</th><th>概率</th></tr></thead><tbody>' +
+      cardOddsRows() + '</tbody></table>' +
     '<div class="row-2" style="margin-top:12px"><button class="btn" id="odBack">知道了</button></div>';
   $('odds').classList.add('open');
   $('odClose').onclick = function(){ $('odds').classList.remove('open'); };
   $('odBack').onclick = function(){ $('odds').classList.remove('open'); };
+}
+
+function cardOddsRows(){
+  var list = PACKS.filter(function(p){ return p.w > 0 && p.group !== 'multi'; });
+  var total = list.reduce(function(a, p){ return a + p.w; }, 0);
+  return list.slice().sort(function(a, b){ return b.w - a.w; }).map(function(p){
+    var pct = p.w / total * 100;
+    return '<tr><td class="k" style="color:' + (p.c || '#6a6256') + '">' + esc(p.name) + '</td>' +
+      '<td>' + (p.group === 'premium' ? '稀有度' : p.group === 'multi' ? '组合包'
+        : p.group === 'basic' ? '基线' : '筛选') + '</td>' +
+      '<td>' + packCount(p.id) + ' 人</td>' +
+      '<td>' + (pct >= 1 ? pct.toFixed(1) : pct.toFixed(2)) + '%</td></tr>';
+  }).join('');
 }
 
 /* ---------------- save panel ---------------- */
@@ -840,13 +1308,17 @@ function renderSavePanel(){
     var got = (POOL[t.k]||[]).filter(function(m){ return state.own[m.q]; }).length;
     return '<dt>' + t.k + '</dt><dd>' + got + ' / ' + (POOL[t.k]||[]).length + '</dd>';
   }).join('');
-  $('kv').innerHTML = '<dt>档案等级</dt><dd>LV' + levelOf() + '</dd>' +
+  $('kv').innerHTML = '<dt>档案等级</dt><dd>LV' + levelOf() + '（' +
+      levelInfo().into + ' / ' + levelInfo().need + ' 抽）</dd>' +
+    '<dt>积分</dt><dd>' + state.points + '</dd>' +
+    '<dt>待开卡包</dt><dd>' + (state.queue.length ? esc(queueSummary()) : '无') + '</dd>' +
     '<dt>抽卡次数</dt><dd>' + state.draws + '</dd>' +
     '<dt>已归档</dt><dd>' + oc + ' / ' + ac + '（' + (oc/ac*100).toFixed(1) + '%）</dd>' +
     '<dt>距 UR 保底</dt><dd>' + Math.max(0, PITY_UR - state.urMiss) + ' 抽</dd>' + byTier;
   $('hist').innerHTML = state.recent.length
     ? state.recent.map(function(r){
         return '<div><span><span class="t ' + r.t + '">' + r.t + '</span> ' + esc(r.n) + (r.new?' · NEW':'') +
+          (r.p ? '<span style="color:var(--ink3)"> · ' + esc(r.p) + '</span>' : '') +
           '</span><span>' + r.sc + '</span></div>';
       }).join('')
     : '<div style="color:var(--ink3)">还没有抽卡记录</div>';
@@ -854,31 +1326,32 @@ function renderSavePanel(){
 
 /* ---------------- view switching ---------------- */
 function show(view){
-  ['home','binder','save'].forEach(function(v){ $('view-'+v).hidden = (v !== view); });
+  ['home','binder','shop','save'].forEach(function(v){ $('view-'+v).hidden = (v !== view); });
   Array.prototype.forEach.call($('dock').querySelectorAll('button'), function(b){
     b.classList.toggle('on', b.getAttribute('data-view') === view || (view==='home' && b.getAttribute('data-view')==='home'));
   });
   if(view === 'binder'){ renderTabs(); renderGrid(); }
+  if(view === 'shop'){ renderShop(); }
   if(view === 'save'){ renderSavePanel(); }
   window.scrollTo({top:0, behavior:'smooth'});
 }
 
 /* ---------------- events ---------------- */
-function startDraw(n){
+function startDraw(mode){
   var pack = $('pack');
   pack.classList.add('torn');
   setTimeout(function(){
     pack.classList.remove('torn');
-    doDraw(n);
+    if(mode === 'ten') drawTen(); else drawOne();
   }, 380);
 }
-$('pack').onclick = function(){ startDraw(1); };
-$('pack').onkeydown = function(e){ if(e.key==='Enter'||e.key===' ') { e.preventDefault(); startDraw(1); } };
-$('btnDraw1').onclick = function(){ startDraw(1); };
-$('btnDraw10').onclick = function(){ startDraw(10); };
+$('pack').onclick = function(){ startDraw('one'); };
+$('pack').onkeydown = function(e){ if(e.key==='Enter'||e.key===' ') { e.preventDefault(); startDraw('one'); } };
+$('btnDraw1').onclick = function(){ startDraw('one'); };
+$('btnDraw10').onclick = function(){ startDraw('ten'); };
 $('rvClose').onclick = closeReveal;
 $('rvDone').onclick = function(){ closeReveal(); show('home'); };
-$('rvAgain').onclick = function(){ closeReveal(); setTimeout(function(){ startDraw(lastCount); }, 120); };
+$('rvAgain').onclick = function(){ closeReveal(); setTimeout(function(){ startDraw(lastMode); }, 120); };
 $('detail').onclick = function(e){ if(e.target === $('detail')) closeDetail(); };
 $('odds').onclick = function(e){ if(e.target === $('odds')) $('odds').classList.remove('open'); };
 document.addEventListener('keydown', function(e){
@@ -912,6 +1385,8 @@ $('fileImport').onchange = function(){
       state.urMiss = Math.max(0, s.urMiss|0); state.srMiss = Math.max(0, s.srMiss|0);
       state.fav = s.fav && typeof s.fav === 'object' ? s.fav : {};
       state.recent = Array.isArray(s.recent) ? s.recent.slice(0,50) : [];
+      state.points = Math.max(0, s.points|0);
+      state.queue = Array.isArray(s.queue) ? s.queue.filter(function(id){ return PACK[id] && id !== 'base'; }) : [];
       save(); refreshStats(); renderGrid(); renderSavePanel();
       toast('存档已导入');
     }catch(e){ toast('导入失败：' + (e && e.message || e)); }
@@ -921,13 +1396,13 @@ $('fileImport').onchange = function(){
 };
 $('btnReset').onclick = function(){
   if(!confirm('清空后已归档的 GGGist、收藏与抽卡记录都会丢失，确定吗？')) return;
-  state = fresh(); save(); refreshStats(); renderTabs(); renderGrid(); renderSavePanel();
+  state = fresh(); save(); refreshStats(); renderTabs(); renderGrid(); renderSavePanel(); renderShop();
   toast('存档已清空');
 };
 
 /* ---------------- debug / power-user hook ---------------- */
 window.__gggist = {
-  show: show, detail: openDetail, odds: openOdds, draw: doDraw,
+  show: show, detail: openDetail, odds: openOdds, drawOne: drawOne, drawTen: drawTen, open: openPack, packs: PACKS,
   state: function(){ return state; }, members: MEMBERS, tiers: TIERS
 };
 
@@ -940,9 +1415,9 @@ renderGrid();
 </script>
 
 <script data-gggist-prefetch>
-/* 首屏渲染完成后再慢慢把其余头像灌进缓存：低并发、可中断、省流量模式自动跳过 */
+/* 一进页面就在后台把全部头像灌进缓存（低并发，不抢首屏）；抽到没缓存过的图照常现取 */
 (function () {
-  var CONC = 3, GAP = 110, START_DELAY = 1200;
+  var CONC = 4, GAP = 40;
   var el = document.getElementById('pool');
   if (!el) return;
   var list;
@@ -954,9 +1429,8 @@ renderGrid();
   var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
   if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
 
-  var i = 0, live = 0, stopped = false;
+  var i = 0, live = 0;
   function pump() {
-    if (stopped) return;
     while (live < CONC && i < list.length) {
       var img = new Image();
       img.decoding = 'async';
@@ -968,9 +1442,7 @@ renderGrid();
       img.src = list[i++];
     }
   }
-  function start() { setTimeout(pump, START_DELAY); }
-  if (document.readyState === 'complete') start();
-  else window.addEventListener('load', start, { once: true });
+  pump();
 })();
 </script>
 </body>
