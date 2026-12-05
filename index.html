@@ -103,10 +103,13 @@ h1{
   line-height:1.4;
 }
 
+/* 小框列表：手机竖排，电脑横排（见文末 901px 媒体查询） */
 .games{
   list-style:none;margin:0;padding:0;
-  display:flex;flex-wrap:wrap;gap:20px;justify-content:center;
+  display:flex;flex-direction:column;align-items:center;
+  gap:16px;
 }
+.games>li{display:block}
 
 /* 小框：复刻 raincandy 窗口（标题条 + □ ×） */
 .game{
@@ -155,6 +158,17 @@ h1{
 .game:focus-visible{
   outline:2px solid var(--rc-pink-hot);
   outline-offset:2px;
+}
+
+/* ---------- 断点：≥901px 视为电脑，三框横排；更窄的屏幕按 .games 的竖排 ---------- */
+@media (min-width:901px){
+  .games{
+    flex-direction:row;align-items:stretch;justify-content:center;
+    gap:18px;flex-wrap:nowrap;width:100%;
+  }
+  .games>li{flex:0 1 auto;min-width:0}
+  .game{flex:0 1 186px;width:186px;min-width:0;max-width:100%}
+  .game .bar{overflow:hidden}
 }
 
 @media (max-width:440px){
@@ -290,6 +304,12 @@ h1{
       <a class="game" href="/mine-knight/">
         <span class="bar">马步扫雷</span>
         <span class="glyph">♘</span>
+      </a>
+    </li>
+    <li>
+      <a class="game" href="/gacha/">
+        <span class="bar">GGGist 抽卡</span>
+        <span class="glyph">❖</span>
       </a>
     </li>
   </ul>
