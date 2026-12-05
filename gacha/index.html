@@ -775,7 +775,7 @@ var PACKS = [
 {id:'n5',     name:'杂鱼包', group:'multi',   c:'#6a6256', desc:'十张，全部是 N 档，凑数用', price:45, n:10, w:0, last:1, spec:[{tier:'N', repeat:10}], ord:99},
 {id:'start3', name:'启程三件包', group:'multi', c:'#4a6b8a', desc:'三张：两张随机 + 一张保底 SR 以上',                        price:80,  n:3, w:0, spec:[{id:'base', repeat:2}, {id:'sr'}], ord:40},
 {id:'elite5', name:'精锐双保包', group:'multi', c:'#7a5a78', desc:'五张：三张随机 + 两张 SR 以上',                            price:160,  n:5, w:0, spec:[{id:'base', repeat:3}, {id:'sr', repeat:2}], ord:45},
-{id:'ssr5',   name:'跃升保底包', group:'multi', c:'#96672c', desc:'五张：四张随机 + 一张保底 SSR 以上',                        price:290,  n:5, w:0, spec:[{id:'base', repeat:4}, {id:'ssr'}], ord:50},
+{id:'ssr5',   name:'跃升保底包', group:'multi', c:'#96672c', desc:'五张：三张随机 + 一张保底 SR + 一张保底 SSR',                        price:360,  n:5, w:0, spec:[{id:'base', repeat:3}, {id:'sr'}, {id:'ssr'}], ord:50},
 {id:'tier5',  name:'五阶全景包', group:'multi', c:'#3f6b6b', desc:'五张：UR / SSR / SR / R / N 各一张，五档集齐',              price:1450,  n:5, w:0, spec:[{tier:'UR'}, {tier:'SSR'}, {tier:'SR'}, {tier:'R'}, {tier:'N'}], ord:80},
 {id:'luck',    name:'幸运加成卡', group:'premium', c:'#5b8a72', desc:'抽到的这一张：SR / SSR / UR 权重 ×2，不保证出',        price:40,  n:1, w:0.40, boost:{SR:2, SSR:2, UR:2}, ord:10},
 {id:'urboost', name:'赤金加权卡', group:'premium', c:'#8c2f26', desc:'UR 权重 ×8、SSR ×4、SR ×2，仍然不保证',                price:120, n:1, w:0.10, boost:{UR:8, SSR:4, SR:2}, ord:20},
@@ -785,7 +785,7 @@ var PACKS = [
 {id:'urboost3',name:'赤印加权包', group:'multi',   c:'#8c2f26', desc:'三张，UR ×8 / SSR ×4 加权，不保证',                    price:330, n:3, w:0, boost:{UR:8, SSR:4, SR:2}, ord:20},
 {id:'fresh5',  name:'补漏寻新包', group:'multi',   c:'#4f6f99', desc:'五张，未收集成员权重 ×6，补图鉴用',                     price:225, n:5, w:0, preferNew:6, ord:30},
 
-{id:'ur5',    name:'登顶保底包', group:'multi', c:'#8c2f26', desc:'五张：四张随机 + 一张保底 UR（群主 / 管理员）',              price:1150, n:5, w:0, spec:[{id:'base', repeat:4}, {id:'ur'}], ord:60}
+{id:'ur5',    name:'登顶保底包', group:'multi', c:'#8c2f26', desc:'五张：三张随机 + 一张保底 SR + 一张保底 UR',              price:1250, n:5, w:0, spec:[{id:'base', repeat:3}, {id:'sr'}, {id:'ur'}], ord:60}
 ];
 var PACK = {};
 PACKS.forEach(function(p){ PACK[p.id] = p; });
