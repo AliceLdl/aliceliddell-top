@@ -982,7 +982,7 @@ function drawTen(){
       res = res.concat(openPack('sr')); ids.push('sr');
       continue;
     }
-    var freeId = (i === 0 ? nextCard() : rollFreeCard());
+    var freeId = (i === 0 ? nextCard(false) : rollFreeCard());
     res = res.concat(openPack(freeId));
     ids.push(freeId);
   }
@@ -1074,8 +1074,8 @@ function queueSummary(){
   return Object.keys(cnt).map(function(id){ return packName(id) + ' ×' + cnt[id]; }).join(' · ');
 }
 function pityDue(){ return state.urMiss >= PITY_UR; }
-function nextCard(){
-  if(pityDue()) return 'ur';
+function nextCard(allowPity){
+  if(allowPity !== false && pityDue()) return 'ur';
   if(!state.next || !PACK[state.next]) state.next = rollFreeCard();
   return state.next;
 }
