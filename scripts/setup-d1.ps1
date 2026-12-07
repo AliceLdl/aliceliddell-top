@@ -1,4 +1,4 @@
-# setup-d1.ps1 —— 一条命令配好 /resistance 的 D1（建库 + 迁移 + Pages 绑定 + 回写 wrangler.toml + 推送）
+﻿# setup-d1.ps1 —— 一条命令配好 /resistance 的 D1（建库 + 迁移 + Pages 绑定 + 回写 wrangler.toml + 推送）
 #
 # 用法（PowerShell）：
 #   $env:CLOUDFLARE_API_TOKEN = '<你的 token>'   # 权限：D1:Edit、Pages:Edit、Account:Read
