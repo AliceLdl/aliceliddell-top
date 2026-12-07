@@ -1,7 +1,7 @@
 const MIN_K = 4;
 const MAX_K = 15;
 const COUNT_K = MAX_K - MIN_K + 1;
-const MAX_BODY = 1_600_000;
+const MAX_BODY = 17_000_000;
 const MAX_DP_VALUES = 1_250_000;
 const MAX_DP_PAIRS = 4_000_000;
 const BASE = Array.from({ length: COUNT_K }, (_, i) => (1n << BigInt(i + MIN_K)) - 1n);
