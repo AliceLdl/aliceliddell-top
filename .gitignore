@@ -23,3 +23,10 @@ president-sim-ai/.testdeps/
 president-sim-ai/ai/proxy.config.json
 president-sim-ai/.edgeprof/
 
+# 主站是 Workers 静态资源（构建配置在 Cloudflare 面板里）：
+# 仓库里出现 wrangler 配置会改名/改部署目标，functions/ 是 Pages 概念、会被忽略并导致构建失败
+wrangler.toml
+wrangler.json
+wrangler.jsonc
+functions/
+

@@ -1,21 +1,63 @@
 # 电阻挑战部署说明
 
-页面标题和交互：深色图表风格；首页新增“电阻连续覆盖”入口。挑战范围为 k=4..15，每个 k 初始基准 2^k−1，标注 ¥5。提交者填署名和阻值表，并选择自动枚举或见证验证；见证可粘贴或上传 .txt 文件。
+页面标题和交互：深色图表风格；首页新增「电阻连续覆盖」入口。挑战范围为 k=4..15，每个 k 初始基准 2^k−1，标注 ¥5。提交者填署名和阻值表，并选择自动枚举或见证验证；见证可粘贴或上传 .txt 文件。
 
-页面路径：`/resistance/`；API：`/api/resistance`（Cloudflare Pages Functions）；数据存储：Cloudflare D1。
+- 页面路径：`/resistance/`
+- API：`https://aliceliddell.top/api/resistance`（GET 读纪录，POST 提交）
+- 存储：Cloudflare D1 `aliceliddell-resistance`
 
-## 建库与绑定
+## 实际架构（2026-12-07 实测，和最初设想不同）
 
-1. 在 Cloudflare Dashboard 的 D1 页面创建数据库 `aliceliddell-resistance`。
-2. 把数据库 ID 填入 `wrangler.toml` 的 `database_id`。
-3. 在 Pages 项目设置中为 Production 与 Preview 环境创建 D1 binding，变量名为 `RESISTANCE_DB`，绑定到该数据库。
-4. 从站点根目录执行数据库迁移：
+站点**不是** Cloudflare Pages，而是 **Workers + 静态资源**（自定义域 `aliceliddell.top` 通过 AAAA `100::` + Worker Custom Domain 生效）：
 
-   ```sh
-   npx wrangler d1 migrations apply aliceliddell-resistance --remote
-   ```
+| 组件 | 实际形态 |
+|---|---|
+| 主站 | Worker `aliceliddell-top`，仓库根目录作为静态资源发布（push 到 `main` 自动构建，约 25–60 秒） |
+| 后端 API | 独立 Worker `aliceliddell-resistance-api`，绑定 D1 `RESISTANCE_DB` |
+| 路由 | `aliceliddell.top/api/*` 与 `www.aliceliddell.top/api/*` → API Worker（比主站的 Custom Domain 优先匹配） |
+| 数据库 | D1 `aliceliddell-resistance`，uuid `08adfac0-7460-4d49-94a7-3bb480753613` |
 
-5. 部署 Pages 项目。静态页面可直接放在 `resistance/index.html`；`functions/api/resistance.js` 会提供 API 路由。
+### 为什么不用 Pages Functions
+
+把 `functions/api/resistance.js` 放进仓库推送后：**11 分钟没有任何新部署**，`/resistance/` 和 `/api/resistance` 都是 404，首页停在旧版。把 `functions/` 移出仓库再推，**25 秒内**部署完成。原因是 Pages Functions 属于 Pages 的机制，而本站在 Workers 上，`functions/` 只会干扰构建。因此后端改成「独立 Worker + 路由」，源码放 `worker/api/resistance.js`。
+
+## 目录约定
+
+```
+resistance/index.html        页面（静态资源，随主站构建发布）
+worker/api/resistance.js     API 源码（Pages 风格的 onRequestGet / onRequestPost）
+scripts/build-api.mjs        打包：改写 export、拼上 Worker fetch 入口，输出单文件
+scripts/deploy-api.ps1       部署：打包 → PUT 上传 Worker（带 D1 绑定）→ 确保 zone 路由
+scripts/setup-d1.ps1         建库 → 迁移 → 回写 database_id → 推送（首次用）
+migrations/0001_resistance.sql  建表 + 12 条 2^k−1 基准
+wrangler.toml                仅本地参考用，**已 gitignore**（避免干扰主站构建）
+```
+
+## 更新 API
+
+```powershell
+$env:CLOUDFLARE_API_TOKEN = '<token>'    # Workers:Edit、Workers Routes:Edit、D1:Edit、Account:Read
+cd C:\Users\HUAWEI\Documents\deepseek-harness\default-workspace\aliceliddell-top-site
+.\scripts\deploy-api.ps1                 # 幂等：重复跑只会更新脚本，不会重复建路由
+```
+
+注意：multipart 上传时模块 part 的 `filename` **必须**等于 metadata 里的 `main_module`（都是 `worker.js`），否则报 `10021 Main module name is not present in bundle`。
+
+## 数据库操作（D1 HTTP API）
+
+```powershell
+$tok = $env:CLOUDFLARE_API_TOKEN
+$acct = '0444e05c2e9110e6f6540666296de9a1'
+$db   = '08adfac0-7460-4d49-94a7-3bb480753613'
+$sql  = 'SELECT k, best, author FROM resistance_records ORDER BY k'
+$json = @{ sql = $sql } | ConvertTo-Json -Compress
+$bytes = [System.Text.Encoding]::UTF8.GetBytes($json)      # 必须发 UTF-8 字节
+Invoke-RestMethod "https://api.cloudflare.com/client/v4/accounts/$acct/d1/database/$db/query" `
+  -Method Post -Headers @{ Authorization = "Bearer $tok"; 'Content-Type' = 'application/json; charset=utf-8' } `
+  -Body $bytes
+```
+
+⚠️ 用 `Invoke-RestMethod -Body <字符串>` 发中文会被按本地代码页编码，D1 里存成 `3F 3F 3F`（问号）。**一律先 `[System.Text.Encoding]::UTF8.GetBytes($json)` 再发**。
 
 ## 验证模式
 
@@ -23,48 +65,23 @@
 - **提交见证**：服务器只解析并核验上传/粘贴的逐整数表达式，不运行全量枚举。见证必须覆盖每个整数 `1..N`；每个电阻编号在一条表达式内最多出现一次。该记录只证明覆盖下界，不说明 `N+1` 不可实现。
 - 所有 k 的起始基准为 `2^k−1`，挑战范围为 `k=4..15`，每个 k 标注 ¥5 悬赏。
 
-## 本地状态
-
-仓库初始状态没有 D1 数据库 ID 或 Pages binding。完成以上 Cloudflare 配置前，页面会显示静态基准，API 返回“纪录库尚未配置”。
-
----
-
-## 当前进度（2026-12-07 实测）
-
-| 项 | 状态 |
-|---|---|
-| `/resistance/` 静态页 | ✅ 已上线（`d63eddc` 的页面部分；首页第 4 个小框入口已生效） |
-| `/api/resistance`（Pages Function） | ⛔ 未上线：`functions/` 一进仓库，Pages 构建就失败（页面停留旧版、新路径 404） |
-| D1 数据库 | ⛔ 未创建（缺 Cloudflare API Token） |
-| `wrangler.toml` | 本地已有，`database_id` 仍是占位符，**故意未提交**（避免构建期校验失败） |
-| `migrations/0001_resistance.sql` | ✅ 已在仓库，等库建好后执行 |
-| 一键脚本 | ✅ `scripts/setup-d1.ps1`（建库 + 迁移 + 绑定 + 回写 + 推送，`-Logs` 可拉构建日志） |
-
-### 为什么 `functions/` 会让构建失败
-
-实测对比：
-- 带 `functions/api/resistance.js` 推送（`d63eddc`）→ 11 分钟仍无新部署，`/resistance/` 与 `/api/resistance` 都是 404，首页停在旧版 3 个入口；
-- 把 `functions/` 移出仓库后再推（`7cf8b6c`）→ **25 秒内**部署完成，`/resistance/` 200、首页 4 个入口。
-
-也就是说：**Pages 项目当前不接受 Functions 目录**（很可能是项目为 Direct Upload 类型，或构建配置里没有启用 Functions）。确认与修复需要 API Token 拉构建日志：
+## 上线检查清单
 
 ```powershell
-$env:CLOUDFLARE_API_TOKEN = '<token>'
-.\scripts\setup-d1.ps1 -Logs
+curl.exe -sS https://aliceliddell.top/api/resistance/health     # {"ok":true,"db":"bound"}
+curl.exe -sS https://aliceliddell.top/api/resistance            # {"records":[12 条],"recent":[...]}
+curl.exe -sS -o NUL -w '%{http_code}' https://aliceliddell.top/resistance/   # 200
 ```
 
-`functions/api/resistance.js` 已暂存在仓库外：
-`C:\Users\HUAWEI\Documents\deepseek-harness\default-workspace\.stash-functions\api\resistance.js`
+POST 自测（k=4 的 1,2,4,8 恰好覆盖 1..15，等于基准，不会刷纪录）：
 
-### 一条命令完成剩余工作
-
-```powershell
-$env:CLOUDFLARE_API_TOKEN = '<token>'      # 权限：D1:Edit、Pages:Edit、Account:Read
-cd C:\Users\HUAWEI\Documents\deepseek-harness\default-workspace\aliceliddell-top-site
-.\scripts\setup-d1.ps1                     # 建库 + 迁移 + 绑定 + 写 database_id + 推送
+```json
+{"k":4,"author":"自测","resistors":"1,2,4,8","mode":"auto"}
 ```
 
-脚本会：复用或创建 D1 `aliceliddell-resistance` → 逐条执行 `migrations/0001_resistance.sql` → 给 Pages 项目的 production/preview 都加上 `RESISTANCE_DB` 绑定 → 把真实 `database_id` 写回 `wrangler.toml` → 提交推送。
+## 历史遗留
 
-Functions 的上线要等构建问题定位后，再跑 `.\scripts\setup-d1.ps1 -WithFunctions` 把 `functions/` 恢复并推送。
-
+- `functions/api/resistance.js` 已从仓库移除（原因见上）。原始文件另存在
+  `C:\Users\HUAWEI\Documents\deepseek-harness\default-workspace\.stash-functions\api\resistance.js`，
+  现行版本在 `worker/api/resistance.js`。
+- `wrangler.toml` 里的 `database_id` 已填真实值，但**不要提交**（`.gitignore` 已挡）。

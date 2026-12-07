@@ -23,7 +23,7 @@ git -C $Site -c user.name='AliceLdl' -c user.email='alicelidel@foxmail.com' `
 git -C $Site fetch gh main
 git -C $Site push  gh HEAD:main
 
-# 4) 等 20~60 秒 Cloudflare Pages 自动构建，然后校验字节一致
+# 4) 等 20~60 秒 Cloudflare 自动构建（Workers Builds），然后校验字节一致
 curl.exe -sS -L --compressed --max-time 120 -o "$env:TEMP\v.html" 'https://aliceliddell.top/foo/'
 (Get-FileHash "$env:TEMP\v.html" -Algorithm MD5).Hash
 (Get-FileHash "$Site\foo\index.html" -Algorithm MD5).Hash   # 两个必须相同
@@ -41,12 +41,12 @@ curl.exe -sS -L --compressed --max-time 120 -o "$env:TEMP\v.html" 'https://alice
 
 | 项目 | 值 |
 |---|---|
-| 线上地址 | `https://aliceliddell.top/`（Cloudflare Pages + 自定义域） |
+| 线上地址 | `https://aliceliddell.top/`（Cloudflare **Workers + 静态资源**，自定义域 + AAAA `100::`） |
 | GitHub 仓库 | `AliceLdl/aliceliddell-top`，分支 `main` |
 | 本地站点目录 | `C:\Users\HUAWEI\Documents\deepseek-harness\default-workspace\aliceliddell-top-site` |
-| 部署方式 | **push 到 main 即自动构建**（Cloudflare Pages 的 GitHub 集成），无需手动 upload，无需碰 DNS |
+| 部署方式 | **push 到 main 即自动构建**（Workers Builds 的 GitHub 集成，构建配置在 Cloudflare 面板里，仓库里不要放 wrangler 配置），无需手动 upload，无需碰 DNS |
 | 构建耗时 | 通常 20–60 s（改动大或文件多时更久） |
-| 单文件上限 | **25 MiB**（Cloudflare Pages 限制，超过直接构建失败） |
+| 单文件上限 | **25 MiB**（Workers 静态资源限制，超过直接构建失败） |
 | 文件数上限 | 20,000 个（当前约 1,200 个，注意别爆） |
 | 可用推送通道 | ① `gh` 远端 = `ssh://git@ssh.github.com:443/AliceLdl/aliceliddell-top.git`（**首选**）② GitHub Git Data API（备选，见 §5.2） |
 | 被墙通道 | `git push origin` / `git fetch origin`（HTTPS 到 github.com）—— 会超时，别浪费时间重试 |
@@ -169,7 +169,7 @@ MD5 不一致时按顺序查：① 是否还在构建（再等 30 s）② 是否
 
 ## 4. 让资源带上正确缓存头（`_headers`）
 
-站点根目录有 `_headers`（Cloudflare Pages 语法：路径行 + 缩进的响应头）：
+站点根目录有 `_headers`（Workers 静态资源同样支持，语法：路径行 + 缩进的响应头）：
 
 ```
 /gacha/av/*
@@ -186,6 +186,34 @@ MD5 不一致时按顺序查：① 是否还在构建（再等 30 s）② 是否
 - **文件名带内容哈希**的资源（`av/<sha1_16>.jpg`）才用 `immutable` 长缓存；改名即换 URL，永不脏。
 - **HTML 一律 `max-age=0, must-revalidate`**，否则用户看不到更新。
 - 文件名固定但内容会变的资源（`/img/alice/*.png`）用中等时长（1 天），不要 `immutable`。
+
+---
+
+## 4.5 后端：独立 Worker + D1（现有例子 `/api/resistance`）
+
+主站是**静态资源**，跑不了服务端逻辑。需要 API / 数据库时，本站的做法是**另起一个 Worker + zone 路由**，而不是往仓库塞 Pages 的 `functions/`：
+
+| 组件 | 值 |
+|---|---|
+| API Worker | `aliceliddell-resistance-api`（脚本源码 `worker/api/resistance.js`） |
+| 路由 | `aliceliddell.top/api/*`、`www.aliceliddell.top/api/*` → 该 Worker |
+| D1 库 | `aliceliddell-resistance`，uuid `08adfac0-7460-4d49-94a7-3bb480753613`，绑定名 `RESISTANCE_DB` |
+| 迁移 | `migrations/0001_resistance.sql` |
+| 部署脚本 | `scripts/deploy-api.ps1`（幂等）；首次建库用 `scripts/setup-d1.ps1` |
+
+```powershell
+$env:CLOUDFLARE_API_TOKEN = '<token>'   # Workers:Edit、Workers Routes:Edit、D1:Edit、Account:Read
+.\scripts\deploy-api.ps1                # 打包 worker/api/resistance.js → PUT 上传 → 确保路由
+curl.exe -sS https://aliceliddell.top/api/resistance/health    # {"ok":true,"db":"bound"}
+```
+
+**别做**：
+- 不要往仓库放 `functions/`（Pages 的机制）；实测会让 Workers 构建整体失败、站点停在旧版（`.gitignore` 已挡）。
+- 不要提交 `wrangler.toml`/`wrangler.jsonc`：仓库里的 wrangler 配置会覆盖面板里的部署目标，可能把主站部署成另一个名字（`.gitignore` 已挡）。
+- 往 D1 写中文时，`Invoke-RestMethod -Body <字符串>` 会按本地代码页编码存成 `3F 3F 3F`；**必须** `-Body ([Text.Encoding]::UTF8.GetBytes($json))`。
+- multipart 上传 Worker 时，模块 part 的 `filename` 必须等于 metadata 的 `main_module`（都是 `worker.js`），否则报 `10021`。
+
+细节见 `RESISTANCE-DEPLOY.md`。
 
 ---
 
@@ -256,7 +284,7 @@ node 'C:\Users\HUAWEI\Documents\deepseek-harness\default-workspace\.scripts\gach
 | `git push origin` 卡住/超时、`Connection was reset` | `github.com` TLS 被拦 | 改用 `gh` 远端（§3.3） |
 | `push` 输出红色 `NativeCommandError` | PowerShell 把 stderr 当错误 | 看 `$LASTEXITCODE` 与 `旧..新 HEAD -> main`，0 即成功 |
 | 推上去后线上还是旧内容 | 构建未完成 / 浏览器或 CF 缓存 | 等 30–60 s；`curl` 加 `?v=随机数` 或 `Cache-Control: no-cache` |
-| 线上 404，仓库里明明有 | 路径不是 `目录/index.html`，或构建失败 | 看 Cloudflare Pages 的 Deployments 日志；确认文件路径大小写 |
+| 线上 404，仓库里明明有 | 路径不是 `目录/index.html`，或构建失败 | 看 Cloudflare 面板里 Workers 的 Builds 日志；确认文件路径大小写 |
 | 构建失败：文件过大 | 单文件 > 25 MiB | 拆分资源（§6） |
 | API 造 tree 后哈希对不上 | 用了工作区内容而非 git 内容（CRLF 规范化） | 用 `git cat-file blob HEAD:<path>` 取字节（§5.2） |
 | `Test-Path $x -and (...)` 报「找不到参数 and」 | PowerShell 把 `-and` 当参数 | 写成 `(Test-Path $x) -and (...)` |
@@ -269,7 +297,7 @@ node 'C:\Users\HUAWEI\Documents\deepseek-harness\default-workspace\.scripts\gach
 ## 8. 禁忌 / 注意
 
 - **不要把私钥、token、`.env` 提交进仓库**。密钥放在仓库外的 `...\default-workspace\.gh-ssh-aliceliddell\`；`.gitignore` 已挡 `*.key`、`*.pem`、`.env*`。
-- **不要改 DNS**：域名已接好 Cloudflare Pages，日常只改内容。
+- **不要改 DNS**：域名已接好 Workers 自定义域，日常只改内容。
 - **不要 `git push --force`**：会把别人（或别的代理）的提交冲掉。
 - **不要动 `president-sim/`（旧版）**：主页已不链接它，留着做历史；新版在 `president-sim-ai/`。
 - **不要手改 `gacha/av/`**：文件名是内容哈希，改了就对不上；要换图请走 §6 的拆分脚本。
