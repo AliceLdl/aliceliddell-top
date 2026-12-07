@@ -186,7 +186,7 @@ export async function onRequestPost({ request, env }) {
   const best = result.best;
   if (best < baseFor(k)) return json({ error: `该组合只证明覆盖 1..${best}，低于起始基准 1..${baseFor(k)}` }, 422);
   const canonical = resistors.map(x => `${x[0]}/${x[1]}`).join(',');
-  const proof = method === 'witness' ? String(body.witnesses) : null;
+  const proof = method === 'witness' ? `逐整数见证通过：${result.witnesses} 项` : null;
   const now = new Date().toISOString();
   const db = env.RESISTANCE_DB;
   try {
