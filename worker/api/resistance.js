@@ -51,7 +51,7 @@ function parseResistors(raw, k) {
 function parseWitnesses(raw, resistors) {
   if (typeof raw !== 'string' || raw.length > MAX_BODY - 4_000) throw new Error('见证内容过长或格式无效');
   const lines = raw.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-  if (!lines.length || lines.length > 100_000) throw new Error('见证行数无效');
+  if (!lines.length) throw new Error('见证内容为空');
   const parsed = new Map();
   for (let li = 0; li < lines.length; li++) {
     const m = lines[li].match(/^(\d+)\s*=\s*(.+)$/);
