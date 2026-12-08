@@ -59,6 +59,19 @@ Invoke-RestMethod "https://api.cloudflare.com/client/v4/accounts/$acct/d1/databa
 
 ⚠️ 用 `Invoke-RestMethod -Body <字符串>` 发中文会被按本地代码页编码，D1 里存成 `3F 3F 3F`（问号）。**一律先 `[System.Text.Encoding]::UTF8.GetBytes($json)` 再发**。
 
+## 当前限制（2026-12-07）
+
+| 项 | 值 | 位置 |
+|---|---|---|
+| 请求体上限 | **100,000,000 B（100 MB）**，超出返回 413 | `worker/api/resistance.js` `MAX_BODY` |
+| 见证文本长度 | `MAX_BODY - 4000` | 同上 |
+| 见证行数 | **无上限**（曾经卡 10 万行，已去掉，只校验非空） | `parseWitnesses` |
+| 单行格式 | `整数 = 表达式`，目标整数 ≤ 100 位 | 同上 |
+| 单个阻值 | 正有理数，分子/分母各 ≤ 100 位 | `parseResistors` |
+| 自动枚举预算 | `MAX_DP_VALUES = 1,250,000`、`MAX_DP_PAIRS = 4,000,000` | `exactCover` |
+
+平台侧天花板：Workers 单次 **内存 128 MB**、**CPU 时间**按套餐。100 MB 的 JSON 解析会把 100 MB 读成约 200 MB 的 UTF-16 字符串，很可能先撞内存墙（报 `1102 exceeded memory`）。实测 18 MB 请求正常（能进到解析阶段），再大需要实测权衡。
+
 ## 验证模式
 
 - **自动枚举**：服务器用 BigInt 有理数精确枚举每个非空子集的所有串并联拓扑，求精确连续覆盖上限。超出计算预算的提交不保存。
